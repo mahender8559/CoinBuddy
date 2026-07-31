@@ -19,11 +19,11 @@ export function AddCardModal() {
 
     addCreditCard({
       name,
-      balance: Math.abs(Number(balance)),
-      dueAmount: Math.abs(Number(dueAmount || '0')),
+      balance: Math.abs(Number(balance) || 0),
+      dueAmount: Math.abs(Number(dueAmount) || 0),
       dueDate,
       billingCycleDay: parseInt(billingCycleDay, 10) || 1,
-      limit: Math.abs(Number(limit))
+      limit: Math.abs(Number(limit) || 0)
     });
     
     setAddCardModalOpen(false);
@@ -67,7 +67,10 @@ export function AddCardModal() {
               step="0.01"
               required
               value={limit}
-              onChange={(e) => setLimit(e.target.value)}
+              onChange={(e) => {
+                const val = parseFloat(e.target.value);
+                setLimit(isNaN(val) ? '' : e.target.value);
+              }}
               className="w-full bg-surface-container-low border border-outline-variant/30 rounded-xl py-3 px-4 text-on-surface font-numeric focus:outline-none focus:border-primary/50 focus:ring-1 focus:ring-primary/50 transition-all"
               placeholder="e.g. 5000"
             />
@@ -81,7 +84,10 @@ export function AddCardModal() {
                 step="0.01"
                 required
                 value={balance}
-                onChange={(e) => setBalance(e.target.value)}
+                onChange={(e) => {
+                  const val = parseFloat(e.target.value);
+                  setBalance(isNaN(val) ? '' : e.target.value);
+                }}
                 className="w-full bg-surface-container-low border border-outline-variant/30 rounded-xl py-3 px-4 text-on-surface font-numeric focus:outline-none focus:border-primary/50 focus:ring-1 focus:ring-primary/50 transition-all"
                 placeholder="0.00"
               />
@@ -92,7 +98,10 @@ export function AddCardModal() {
                 type="number"
                 step="0.01"
                 value={dueAmount}
-                onChange={(e) => setDueAmount(e.target.value)}
+                onChange={(e) => {
+                  const val = parseFloat(e.target.value);
+                  setDueAmount(isNaN(val) ? '' : e.target.value);
+                }}
                 className="w-full bg-surface-container-low border border-outline-variant/30 rounded-xl py-3 px-4 text-on-surface font-numeric focus:outline-none focus:border-primary/50 focus:ring-1 focus:ring-primary/50 transition-all"
                 placeholder="0.00"
               />

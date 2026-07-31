@@ -62,7 +62,7 @@ export function AddTransactionModal() {
     const newTx = {
       title: finalTitle,
       subtitle: `${new Date(date).toLocaleDateString(undefined, { month: 'short', day: 'numeric', year: 'numeric' })}`,
-      amount: type === 'expense' ? -Math.abs(Number(amount)) : Math.abs(Number(amount)),
+      amount: type === 'expense' ? -Math.abs(Number(amount) || 0) : Math.abs(Number(amount) || 0),
       date: new Date(date).toISOString(),
       category: `#${categoryName.toLowerCase().replace(/\s+/g, '')}`,
       icon: iconName,
@@ -133,7 +133,10 @@ export function AddTransactionModal() {
                 step="0.01"
                 required
                 value={amount}
-                onChange={(e) => setAmount(e.target.value)}
+                onChange={(e) => {
+                  const val = parseFloat(e.target.value);
+                  setAmount(isNaN(val) ? '' : e.target.value);
+                }}
                 className="bg-transparent text-5xl md:text-6xl font-numeric font-bold text-on-surface focus:outline-none w-48 text-center placeholder:text-on-surface-variant/30"
                 placeholder="0.00"
               />

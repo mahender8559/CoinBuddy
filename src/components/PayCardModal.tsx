@@ -21,7 +21,7 @@ export function PayCardModal() {
     e.preventDefault();
     if (!amount || Number(amount) <= 0) return;
 
-    payCreditCard(selectedCard.id, Number(amount));
+    payCreditCard(selectedCard.id, Number(amount) || 0);
     setPayCardModalState({ isOpen: false, cardId: null });
     setAmount('');
   };
@@ -70,7 +70,10 @@ export function PayCardModal() {
                 required
                 max={selectedCard.balance}
                 value={amount}
-                onChange={(e) => setAmount(e.target.value)}
+                onChange={(e) => {
+                  const val = parseFloat(e.target.value);
+                  setAmount(isNaN(val) ? '' : e.target.value);
+                }}
                 className="w-full bg-surface-container-low border border-outline-variant/30 rounded-xl py-3 pl-10 pr-4 text-on-surface font-numeric focus:outline-none focus:border-primary/50 focus:ring-1 focus:ring-primary/50 transition-all"
                 placeholder="0.00"
               />
