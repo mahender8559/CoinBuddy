@@ -1,0 +1,6 @@
+{
+  "name": "CoinBuddy",
+  "description": "A secure, local-first personal finance tracker.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
